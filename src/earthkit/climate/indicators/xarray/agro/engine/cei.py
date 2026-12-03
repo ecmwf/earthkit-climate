@@ -109,6 +109,39 @@ def _run_length_skip_nan_1d(cond_1d: np.ndarray, is_nan_1d: np.ndarray) -> np.nd
     return run_len
 
 
+def _run_start_bonus(e: np.ndarray, run_len: np.ndarray, min_duration: int) -> np.ndarray:
+    """
+    Compute retroactive credit for the first min_duration - 1 steps of each run.
+
+    On the step where a run first reaches min_duration, credits the excess of
+    the min_duration - 1 preceding steps that were not yet marked valid.
+
+    Parameters
+    ----------
+    e : numpy.ndarray
+        Per-step excess array of shape (n_sp, n_steps).
+    run_len : numpy.ndarray
+        Consecutive-qualifying-step counter of shape (n_sp, n_steps).
+    min_duration : int
+        Minimum run length before a run contributes.
+
+    Returns
+    -------
+    numpy.ndarray
+        Bonus array of the same shape as e; zeros everywhere when min_duration == 1.
+    """
+    k = min_duration - 1
+    if k <= 0:
+        return np.zeros(e.shape, dtype=float)
+    cum_exc = np.cumsum(e, axis=1)
+    prev_cum = np.zeros(e.shape, dtype=float)
+    prev_cum[:, 1:] = cum_exc[:, :-1]
+    prev_k = np.zeros(e.shape, dtype=float)
+    if e.shape[1] > k:
+        prev_k[:, k:] = prev_cum[:, :-k]
+    return np.where(run_len == min_duration, prev_cum - prev_k, 0.0)
+
+
 def _cei_numpy(
     x: np.ndarray,
     *,
@@ -184,7 +217,6 @@ def _cei_numpy(
     out_valid = np.zeros((n_sp, n_time), dtype=float)
     out_cum_excess = np.zeros((n_sp, n_time), dtype=float)
 
-    k = max(min_duration - 1, 0)
     unique_seasons = np.unique(season_ids[in_season])
 
     for sid in unique_seasons:
@@ -196,31 +228,17 @@ def _cei_numpy(
         if na_action == "skip_days":
             is_nan_seas = is_nan_2d[:, smask]
             run_len = np.stack([_run_length_skip_nan_1d(c[sp], is_nan_seas[sp]) for sp in range(n_sp)])
+            bonus = np.zeros((n_sp, n_seas), dtype=float)
+            for sp in range(n_sp):
+                keep = ~is_nan_seas[sp]
+                bonus[sp, keep] = _run_start_bonus(
+                    e[sp : sp + 1, keep], run_len[sp : sp + 1, keep], min_duration
+                )[0]
         else:
             run_len = _run_length_2d(c)
+            bonus = _run_start_bonus(e, run_len, min_duration)
 
         v = c & (run_len >= min_duration)
-
-        if k > 0:
-            if na_action == "skip_days":
-                bonus = np.zeros((n_sp, n_seas), dtype=float)
-                for sp in range(n_sp):
-                    valid_steps = np.where(~is_nan_seas[sp])[0]
-                    if len(valid_steps) >= min_duration:
-                        rl_sub = run_len[sp, valid_steps]
-                        e_sub = e[sp, valid_steps]
-                        c_sub = np.cumsum(e_sub)
-                        pc_sub = np.concatenate([[0.0], c_sub[:-1]])
-                        pk_sub = np.concatenate([np.zeros(k), pc_sub[:-k]])
-                        b_sub = np.where(rl_sub == min_duration, pc_sub - pk_sub, 0.0)
-                        bonus[sp, valid_steps] = b_sub
-            else:
-                cum_exc = np.cumsum(e, axis=1)
-                prev_cum = np.concatenate([np.zeros((n_sp, 1)), cum_exc[:, :-1]], axis=1)
-                prev_k = np.concatenate([np.zeros((n_sp, k)), prev_cum[:, :-k]], axis=1)
-                bonus = np.where(run_len == min_duration, prev_cum - prev_k, 0.0)
-        else:
-            bonus = np.zeros((n_sp, n_seas), dtype=float)
 
         season_cum = np.cumsum(v * e + bonus, axis=1)
 

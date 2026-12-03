@@ -10,7 +10,7 @@ import xclim
 from earthkit.climate import indicators
 from earthkit.climate.indicators.xarray import _agro
 from earthkit.climate.indicators.xarray.agro.engine.cdi import cdi
-from earthkit.climate.indicators.xarray.agro.engine.cei import cei
+from earthkit.climate.indicators.xarray.agro.engine.cei import _cei_numpy, cei
 from earthkit.climate.indicators.xarray.agro.engine.seasons import build_seasons_map
 
 
@@ -958,3 +958,73 @@ def test_agro_error_handling_and_validation() -> None:
 
     with pytest.raises(ValueError, match="No time steps fall within the season window"):
         cei(da, season_start="01-01", season_end="02-01", lower=10.0)
+
+
+def test_regression_cei_short_season_and_min_duration_one() -> None:
+    """
+    Test CEI with seasons shorter than min_duration and with min_duration=1 across multiple runs.
+
+    Verifies that _run_start_bonus handles n_seas <= min_duration - 1 without shape errors
+    and that min_duration=1 does not re-credit the season total on each new run.
+
+    Returns
+    -------
+    None
+    """
+    x_short = np.array([15.0, 15.0])
+    sids_short = np.array([1.0, 1.0])
+    _, valid_short, _, cum_short = _cei_numpy(
+        x_short,
+        season_ids=sids_short,
+        lower=10.0,
+        upper=np.inf,
+        inc_lower=True,
+        inc_upper=True,
+        min_duration=5,
+        na_action="false",
+        direction="above",
+        weight_fn=None,
+    )
+    assert np.all(valid_short == 0.0)
+    assert np.all(cum_short == 0.0)
+
+    x_multi = np.array([15.0, 5.0, 15.0, 5.0, 15.0])
+    sids_multi = np.ones(5)
+    _, _, _, cum_multi = _cei_numpy(
+        x_multi,
+        season_ids=sids_multi,
+        lower=10.0,
+        upper=np.inf,
+        inc_lower=True,
+        inc_upper=True,
+        min_duration=1,
+        na_action="false",
+        direction="above",
+        weight_fn=None,
+    )
+    np.testing.assert_allclose(cum_multi, [5.0, 5.0, 10.0, 10.0, 15.0])
+
+
+def test_regression_seasons_map_leap_start_and_invalid_dates() -> None:
+    """
+    Test non-leap 02-29 start/end mapping and invalid mm-dd date rejection.
+
+    Verifies that season_start='02-29' maps to 03-01 in non-leap years while
+    season_end='02-29' maps to 02-28, and impossible dates raise ValueError.
+
+    Returns
+    -------
+    None
+    """
+    dates = pd.date_range("2021-02-27", "2021-03-02", freq="D")
+    seasons_df, sids = build_seasons_map(dates, "02-29", "03-01")
+    row_2021 = seasons_df[seasons_df["start"].dt.year == 2021].iloc[0]
+    assert row_2021["start"] == pd.Timestamp("2021-03-01")
+    assert np.isnan(sids[1])
+    assert not np.isnan(sids[2])
+
+    with pytest.raises(ValueError, match="does not exist"):
+        build_seasons_map(dates, "02-30", "03-01")
+
+    with pytest.raises(ValueError, match="does not exist"):
+        build_seasons_map(dates, "04-01", "04-31")

@@ -52,26 +52,6 @@ def _normalise_bounds(
     return bounds_df.reset_index(drop=True)
 
 
-def _consecutive_true_2d(cond: np.ndarray) -> np.ndarray:
-    """
-    Count consecutive True elements along the last axis.
-
-    Parameters
-    ----------
-    cond : numpy.ndarray
-        Boolean array with time as the last axis.
-
-    Returns
-    -------
-    numpy.ndarray
-        Array containing 1-based consecutive True counts or 0 for False.
-    """
-    cum_true = np.cumsum(cond, axis=-1)
-    false_cum = np.where(~cond, cum_true, 0)
-    false_cum_propagated = np.maximum.accumulate(false_cum, axis=-1)
-    return np.where(cond, cum_true - false_cum_propagated, 0)
-
-
 def _cdi_numpy(
     *arrays: np.ndarray,
     season_ids: np.ndarray,
@@ -181,17 +161,7 @@ def _cdi_numpy(
         v = c & (run_len >= min_duration)
 
         if max_run:
-            if na_action == "skip_days":
-                cons_days = np.zeros_like(v, dtype=int)
-                for sp in range(n_sp):
-                    valid_steps = np.where(~is_nan_seas[sp])[0]
-                    if len(valid_steps) > 0:
-                        v_sub = v[sp, valid_steps].astype(bool)
-                        cons_sub = _consecutive_true_2d(v_sub.reshape(1, -1))[0]
-                        cons_days[sp, valid_steps] = cons_sub
-            else:
-                cons_days = _consecutive_true_2d(v.astype(bool))
-            true_run_len = np.where(v, cons_days + m, 0)
+            true_run_len = np.where(v, run_len, 0)
             season_cum = np.maximum.accumulate(true_run_len, axis=1).astype(float)
         else:
             bonus = np.where(run_len == min_duration, m, 0)
