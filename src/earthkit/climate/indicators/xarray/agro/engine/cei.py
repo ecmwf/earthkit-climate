@@ -231,9 +231,7 @@ def _cei_numpy(
             bonus = np.zeros((n_sp, n_seas), dtype=float)
             for sp in range(n_sp):
                 keep = ~is_nan_seas[sp]
-                bonus[sp, keep] = _run_start_bonus(
-                    e[sp : sp + 1, keep], run_len[sp : sp + 1, keep], min_duration
-                )[0]
+                bonus[sp, keep] = _run_start_bonus(e[sp : sp + 1, keep], run_len[sp : sp + 1, keep], min_duration)[0]
         else:
             run_len = _run_length_2d(c)
             bonus = _run_start_bonus(e, run_len, min_duration)

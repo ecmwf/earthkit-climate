@@ -97,14 +97,12 @@ def build_seasons_map(
         dates = pd.DatetimeIndex(time)
 
     if len(dates) == 0:
-        empty_df = pd.DataFrame(
-            {
-                "start": pd.DatetimeIndex([]),
-                "end": pd.DatetimeIndex([]),
-                "season_id": pd.Series([], dtype=int),
-                "season_label": pd.Series([], dtype=str),
-            }
-        )
+        empty_df = pd.DataFrame({
+            "start": pd.DatetimeIndex([]),
+            "end": pd.DatetimeIndex([]),
+            "season_id": pd.Series([], dtype=int),
+            "season_label": pd.Series([], dtype=str),
+        })
         return empty_df, np.array([], dtype=float)
 
     start_month, start_day = _parse_mmdd(season_start, "season_start")
