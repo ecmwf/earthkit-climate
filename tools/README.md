@@ -2,9 +2,9 @@
 
 This directory contains internal maintainer utilities for `earthkit-climate`. These scripts are intended for developers maintaining the repository and are not distributed in binary wheels or packages installed via `pip` or `conda`.
 
-## Code Generator (`tools/codegen.py`)
+## Code Generators (`tools/codegen_xclim.py`, `tools/codegen_icclim.py`)
 
-`earthkit-climate` provides static, typed wrapper functions for climate indicators provided by computational engines such as `xclim` and `icclim`. Generating these wrappers statically ensures:
+`earthkit-climate` provides static, typed wrapper functions for climate indicators provided by computational engines such as `xclim` and `icclim`. Shared constants and path helpers live in `tools/codegen_utils.py`. Generating these wrappers statically ensures:
 
 1. Full IDE autocompletion, hover documentation, and Language Server Protocol (LSP) support.
 1. Complete static type checking via `mypy` and `pyright`.
@@ -18,14 +18,11 @@ Run code generation using `uv`:
 ```bash
 export PYTHONPATH="."
 
-# Generate all indicators (both xclim and icclim)
-uv run python tools/codegen.py --all
+# Generate xclim indicator wrappers (_xclim_atmos.py, _xclim_land.py, _xclim_seaice.py)
+uv run python tools/codegen_xclim.py
 
-# Generate only xclim indicator wrappers
-uv run python tools/codegen.py --xclim
-
-# Generate only icclim indicator wrappers
-uv run python tools/codegen.py --icclim
+# Generate icclim indicator wrappers (_icclim.py)
+uv run python tools/codegen_icclim.py
 ```
 
 Generated files are placed in `src/earthkit/climate/indicators/xarray/`:
