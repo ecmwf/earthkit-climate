@@ -301,8 +301,11 @@ def _generate_synthetic_daily_comparison(
     noise_tx = rng.normal(0, 3.0, n_days)
     noise_tn = rng.normal(0, 2.5, n_days)
 
+    tasmax_vals = seasonal_cycle + 5.0 + noise_tx
+    tasmin_vals = np.minimum(tasmax_vals - 0.5, seasonal_cycle - 5.0 + noise_tn)
+
     tasmax = xr.DataArray(
-        seasonal_cycle + 5.0 + noise_tx,
+        tasmax_vals,
         coords={"time": dates},
         dims=["time"],
         name="tasmax",
@@ -314,7 +317,7 @@ def _generate_synthetic_daily_comparison(
         },
     )
     tasmin = xr.DataArray(
-        seasonal_cycle - 5.0 + noise_tn,
+        tasmin_vals,
         coords={"time": dates},
         dims=["time"],
         name="tasmin",

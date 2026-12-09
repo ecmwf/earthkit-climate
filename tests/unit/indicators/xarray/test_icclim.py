@@ -250,7 +250,7 @@ def test_regression_icclim_unnamed_dataarrays() -> None:
     t = pd.date_range("2000-01-01", periods=10)
     tas = xr.DataArray(np.ones(10) * 300, coords={"time": t}, dims=["time"], attrs={"units": "K"})
     pr = xr.DataArray(np.ones(10) * 5, coords={"time": t}, dims=["time"], attrs={"units": "mm/day"})
-    res = indicators.cd(tas=tas, pr=pr)
+    res = indicators.cd(tas=tas, pr=pr, base_period_time_range=["2000-01-01", "2000-01-10"])
     assert isinstance(res, xr.DataArray)
     assert res.name == "CD"
 
@@ -400,7 +400,12 @@ def test_icclim_compound_bivariate_indices() -> None:
     assert np.isclose(res_etr.values[0], 14.0)
 
     # Bivariate warm and wet days (WW)
-    res_ww = indicators.ww(tas=tx, pr=pr, freq="YS")
+    res_ww = indicators.ww(
+        tas=tx,
+        pr=pr,
+        freq="YS",
+        base_period_time_range=["2020-01-01", "2020-12-31"],
+    )
     assert isinstance(res_ww, xr.DataArray)
     assert res_ww.name == "WW"
 
@@ -432,12 +437,18 @@ def test_icclim_xclim_equivalence_fixed_thresholds() -> None:
     # Frost days: icclim fd vs xclim frost_days
     res_icclim_fd = indicators.fd(tn, freq="YS")
     res_xclim_fd = indicators.frost_days(tn, freq="YS")
-    np.testing.assert_allclose(res_icclim_fd.values, res_xclim_fd.values)
+    res_xclim_fd_da = (
+        next(iter(res_xclim_fd.data_vars.values())) if isinstance(res_xclim_fd, xr.Dataset) else res_xclim_fd
+    )
+    np.testing.assert_allclose(res_icclim_fd.values, res_xclim_fd_da.values)
 
     # Maximum consecutive dry days: icclim cdd vs xclim maximum_consecutive_dry_days
     res_icclim_cdd = indicators.cdd(pr, freq="YS")
     res_xclim_cdd = indicators.maximum_consecutive_dry_days(pr, freq="YS")
-    np.testing.assert_allclose(res_icclim_cdd.values, res_xclim_cdd.values)
+    res_xclim_cdd_da = (
+        next(iter(res_xclim_cdd.data_vars.values())) if isinstance(res_xclim_cdd, xr.Dataset) else res_xclim_cdd
+    )
+    np.testing.assert_allclose(res_icclim_cdd.values, res_xclim_cdd_da.values)
 
 
 def test_percentile_backend_numerical_agreement() -> None:
@@ -477,7 +488,8 @@ def test_percentile_backend_numerical_agreement() -> None:
         backend="xclim",
     )
 
-    np.testing.assert_allclose(res_icclim.values, res_xclim.values.squeeze(), atol=1.0)
+    res_xclim_da = next(iter(res_xclim.data_vars.values())) if isinstance(res_xclim, xr.Dataset) else res_xclim
+    np.testing.assert_allclose(res_icclim.values, res_xclim_da.values.squeeze(), atol=1.0)
 
 
 def test_icclim_dask_lazy_evaluation() -> None:

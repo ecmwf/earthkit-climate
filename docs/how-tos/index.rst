@@ -16,4 +16,3 @@ Short, task-focused guides covering core indicator workflows and specific datase
    format_compatibility.ipynb
    intro_precipitation_indices.ipynb
    intro_temperature_indices.ipynb
-   icclim_vs_xclim_comparison.ipynb

@@ -183,6 +183,7 @@ def test_sample_source_synthetic_daily_comparison() -> None:
     assert ds["tasmax"].attrs["units"] == "degC"
     assert ds["tasmin"].attrs["units"] == "degC"
     assert ds["pr"].attrs["units"] == "mm/day"
+    assert bool((ds["tasmin"] <= ds["tasmax"]).all())
 
     src_plugin = ekd.from_source("earthkit-climate-sample", "synthetic-daily-comparison")
     ds_plugin = src_plugin.to_xarray()
