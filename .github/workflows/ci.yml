@@ -2,11 +2,21 @@
 # SPDX-License-Identifier: Apache-2.0
 
 name: CI
+
 on:
   push:
-    branches: ["main", "develop"]
+    branches: [develop, main]
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, reopened, synchronize]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   unit-tests:
     strategy:
