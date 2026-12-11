@@ -6989,7 +6989,7 @@ def standardized_precipitation_index(
 
 
 @wrap_indicator()
-def _tg10p(
+def xclim_tg10p(
     tas: xr.DataArray | FieldList | str = "tas",
     tas_per: xr.DataArray | FieldList | str = "tas_per",
     ds: xr.Dataset | None = None,
@@ -7048,11 +7048,8 @@ def _tg10p(
     )
 
 
-xclim_tg10p = _tg10p
-
-
 @wrap_indicator()
-def _tg90p(
+def xclim_tg90p(
     tas: xr.DataArray | FieldList | str = "tas",
     tas_per: xr.DataArray | FieldList | str = "tas_per",
     ds: xr.Dataset | None = None,
@@ -7109,9 +7106,6 @@ def _tg90p(
         ds=ds,
         **kwargs,
     )
-
-
-xclim_tg90p = _tg90p
 
 
 @wrap_indicator()
@@ -7406,7 +7400,7 @@ def thawing_degree_days(
 
 
 @wrap_indicator()
-def _tn10p(
+def xclim_tn10p(
     tasmin: xr.DataArray | FieldList | str = "tasmin",
     tasmin_per: xr.DataArray | FieldList | str = "tasmin_per",
     ds: xr.Dataset | None = None,
@@ -7465,11 +7459,8 @@ def _tn10p(
     )
 
 
-xclim_tn10p = _tn10p
-
-
 @wrap_indicator()
-def _tn90p(
+def xclim_tn90p(
     tasmin: xr.DataArray | FieldList | str = "tasmin",
     tasmin_per: xr.DataArray | FieldList | str = "tasmin_per",
     ds: xr.Dataset | None = None,
@@ -7526,9 +7517,6 @@ def _tn90p(
         ds=ds,
         **kwargs,
     )
-
-
-xclim_tn90p = _tn90p
 
 
 @wrap_indicator()
@@ -7826,7 +7814,7 @@ def tropical_nights(
 
 
 @wrap_indicator()
-def _tx10p(
+def xclim_tx10p(
     tasmax: xr.DataArray | FieldList | str = "tasmax",
     tasmax_per: xr.DataArray | FieldList | str = "tasmax_per",
     ds: xr.Dataset | None = None,
@@ -7885,11 +7873,8 @@ def _tx10p(
     )
 
 
-xclim_tx10p = _tx10p
-
-
 @wrap_indicator()
-def _tx90p(
+def xclim_tx90p(
     tasmax: xr.DataArray | FieldList | str = "tasmax",
     tasmax_per: xr.DataArray | FieldList | str = "tasmax_per",
     ds: xr.Dataset | None = None,
@@ -7946,9 +7931,6 @@ def _tx90p(
         ds=ds,
         **kwargs,
     )
-
-
-xclim_tx90p = _tx90p
 
 
 @wrap_indicator()

@@ -2030,7 +2030,7 @@ def tg(
 
 
 @wrap_indicator()
-def _tg10p(
+def icclim_tg10p(
     tas: xr.DataArray | FieldList | str = "tas",
     ds: xr.Dataset | None = None,
     *,
@@ -2074,11 +2074,8 @@ def _tg10p(
     )
 
 
-icclim_tg10p = _tg10p
-
-
 @wrap_indicator()
-def _tg90p(
+def icclim_tg90p(
     tas: xr.DataArray | FieldList | str = "tas",
     ds: xr.Dataset | None = None,
     *,
@@ -2122,9 +2119,6 @@ def _tg90p(
     )
 
 
-icclim_tg90p = _tg90p
-
-
 @wrap_indicator()
 def tn(
     tasmin: xr.DataArray | FieldList | str = "tasmin",
@@ -2166,7 +2160,7 @@ def tn(
 
 
 @wrap_indicator()
-def _tn10p(
+def icclim_tn10p(
     tasmin: xr.DataArray | FieldList | str = "tasmin",
     ds: xr.Dataset | None = None,
     *,
@@ -2210,11 +2204,8 @@ def _tn10p(
     )
 
 
-icclim_tn10p = _tn10p
-
-
 @wrap_indicator()
-def _tn90p(
+def icclim_tn90p(
     tasmin: xr.DataArray | FieldList | str = "tasmin",
     ds: xr.Dataset | None = None,
     *,
@@ -2256,9 +2247,6 @@ def _tn90p(
         freq,
         extra_args,
     )
-
-
-icclim_tn90p = _tn90p
 
 
 @wrap_indicator()
@@ -2422,7 +2410,7 @@ def tx(
 
 
 @wrap_indicator()
-def _tx10p(
+def icclim_tx10p(
     tasmax: xr.DataArray | FieldList | str = "tasmax",
     ds: xr.Dataset | None = None,
     *,
@@ -2466,11 +2454,8 @@ def _tx10p(
     )
 
 
-icclim_tx10p = _tx10p
-
-
 @wrap_indicator()
-def _tx90p(
+def icclim_tx90p(
     tasmax: xr.DataArray | FieldList | str = "tasmax",
     ds: xr.Dataset | None = None,
     *,
@@ -2512,9 +2497,6 @@ def _tx90p(
         freq,
         extra_args,
     )
-
-
-icclim_tx90p = _tx90p
 
 
 @wrap_indicator()

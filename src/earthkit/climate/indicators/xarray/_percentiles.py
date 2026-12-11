@@ -52,7 +52,7 @@ def tx90p(
     selected_backend = ("xclim" if tasmax_per is not None else "icclim") if backend == "auto" else backend
 
     if selected_backend == "icclim":
-        return _icclim._tx90p(
+        return _icclim.icclim_tx90p(
             tasmax=tasmax,
             ds=ds,
             freq=freq,
@@ -65,7 +65,7 @@ def tx90p(
                 "When using backend='xclim', 'tasmax_per' (precomputed percentile) must be provided. "
                 "Alternatively, specify 'base_period_time_range' to compute using backend='icclim'."
             )
-        return _xclim_atmos._tx90p(
+        return _xclim_atmos.xclim_tx90p(
             tasmax=tasmax,
             tasmax_per=tasmax_per,
             ds=ds,
@@ -117,7 +117,7 @@ def tx10p(
     selected_backend = ("xclim" if tasmax_per is not None else "icclim") if backend == "auto" else backend
 
     if selected_backend == "icclim":
-        return _icclim._tx10p(
+        return _icclim.icclim_tx10p(
             tasmax=tasmax,
             ds=ds,
             freq=freq,
@@ -130,7 +130,7 @@ def tx10p(
                 "When using backend='xclim', 'tasmax_per' must be provided. "
                 "Alternatively, specify 'base_period_time_range' to compute using backend='icclim'."
             )
-        return _xclim_atmos._tx10p(
+        return _xclim_atmos.xclim_tx10p(
             tasmax=tasmax,
             tasmax_per=tasmax_per,
             ds=ds,
@@ -182,7 +182,7 @@ def tn90p(
     selected_backend = ("xclim" if tasmin_per is not None else "icclim") if backend == "auto" else backend
 
     if selected_backend == "icclim":
-        return _icclim._tn90p(
+        return _icclim.icclim_tn90p(
             tasmin=tasmin,
             ds=ds,
             freq=freq,
@@ -195,7 +195,7 @@ def tn90p(
                 "When using backend='xclim', 'tasmin_per' must be provided. "
                 "Alternatively, specify 'base_period_time_range' to compute using backend='icclim'."
             )
-        return _xclim_atmos._tn90p(
+        return _xclim_atmos.xclim_tn90p(
             tasmin=tasmin,
             tasmin_per=tasmin_per,
             ds=ds,
@@ -247,7 +247,7 @@ def tn10p(
     selected_backend = ("xclim" if tasmin_per is not None else "icclim") if backend == "auto" else backend
 
     if selected_backend == "icclim":
-        return _icclim._tn10p(
+        return _icclim.icclim_tn10p(
             tasmin=tasmin,
             ds=ds,
             freq=freq,
@@ -260,7 +260,7 @@ def tn10p(
                 "When using backend='xclim', 'tasmin_per' must be provided. "
                 "Alternatively, specify 'base_period_time_range' to compute using backend='icclim'."
             )
-        return _xclim_atmos._tn10p(
+        return _xclim_atmos.xclim_tn10p(
             tasmin=tasmin,
             tasmin_per=tasmin_per,
             ds=ds,
@@ -312,7 +312,7 @@ def tg90p(
     selected_backend = ("xclim" if tas_per is not None else "icclim") if backend == "auto" else backend
 
     if selected_backend == "icclim":
-        return _icclim._tg90p(
+        return _icclim.icclim_tg90p(
             tas=tas,
             ds=ds,
             freq=freq,
@@ -325,7 +325,7 @@ def tg90p(
                 "When using backend='xclim', 'tas_per' must be provided. "
                 "Alternatively, specify 'base_period_time_range' to compute using backend='icclim'."
             )
-        return _xclim_atmos._tg90p(
+        return _xclim_atmos.xclim_tg90p(
             tas=tas,
             tas_per=tas_per,
             ds=ds,
@@ -377,7 +377,7 @@ def tg10p(
     selected_backend = ("xclim" if tas_per is not None else "icclim") if backend == "auto" else backend
 
     if selected_backend == "icclim":
-        return _icclim._tg10p(
+        return _icclim.icclim_tg10p(
             tas=tas,
             ds=ds,
             freq=freq,
@@ -390,7 +390,7 @@ def tg10p(
                 "When using backend='xclim', 'tas_per' must be provided. "
                 "Alternatively, specify 'base_period_time_range' to compute using backend='icclim'."
             )
-        return _xclim_atmos._tg10p(
+        return _xclim_atmos.xclim_tg10p(
             tas=tas,
             tas_per=tas_per,
             ds=ds,
