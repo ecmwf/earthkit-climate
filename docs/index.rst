@@ -9,7 +9,7 @@ Earthkit-climate documentation
    This software is **Emerging** and subject to ECMWF's guidelines on `Software Maturity <https://github.com/ecmwf/codex/raw/refs/heads/main/Project%20Maturity>`_.
 
 
-**earthkit-climate** is the package responsible for climate index calculations within the earthkit ecosystem. It includes a wrapper prototype that allows the use of the `xclim <https://xclim.readthedocs.io/en/stable/>`_ Python package to compute a large amount of pre-defined climate indices used by the climate science community, and to define new ones.
+**earthkit-climate** is the package responsible for climate index calculations within the earthkit ecosystem. It provides a unified interface to established climate indicator engines such as `xclim <https://xclim.readthedocs.io/en/stable/>`_ and `icclim <https://icclim.readthedocs.io/en/stable/>`_, alongside custom and sector-specific indicators, allowing users to compute a large amount of pre-defined climate indices used by the climate science community and to define new ones.
 
 
 .. grid:: 1

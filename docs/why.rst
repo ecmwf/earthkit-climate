@@ -34,3 +34,4 @@ Scientific Python ecosystem integration
 **earthkit-climate** will delegate computations to established packages where possible instead of reimplementing existing functionality from scratch:
 
 * `xclim <https://xclim.readthedocs.io/en/stable/>`_ :cite:p:`bourgault2023xclim` provides 100+ robust, unit-aware climate indicator definitions and utilities.
+* `icclim <https://icclim.readthedocs.io/en/stable/>`_ provides a broad catalogue of ECA&D / ETCCDI climate indices and percentile-based indicator implementations.
