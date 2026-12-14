@@ -2,8 +2,6 @@
 # SPDX-License-Identifier: Apache-2.0
 
 
-"""Tests for precipitation indicators."""
-
 from typing import Any, Callable
 
 import pytest
@@ -46,7 +44,16 @@ INDICATORS = [
     (indicators.liquid_precip_ratio, "liquid_precip_ratio", {"arg1": "val1"}),
     (indicators.liquid_precip_average, "liquid_precip_average", {"arg1": "val1"}),
     (indicators.liquid_precip_accumulation, "liquid_precip_accumulation", {"arg1": "val1"}),
-    (indicators.max_n_day_precipitation_amount, "max_n_day_precipitation_amount", {"arg1": "val1"}),
+    (
+        indicators.max_n_day_precipitation_amount,
+        "max_n_day_precipitation_amount",
+        {"window": 3, "arg1": "val1"},
+    ),
+    (
+        indicators.precipitation_concentration_index,
+        "precipitation_concentration_index",
+        {"arg1": "val1"},
+    ),
     (indicators.max_pr_intensity, "max_pr_intensity", {"arg1": "val1"}),
     (indicators.precip_average, "precip_average", {"arg1": "val1"}),
     (indicators.precip_accumulation, "precip_accumulation", {"arg1": "val1"}),
@@ -76,7 +83,7 @@ INDICATORS = [
     # Temperature
     (indicators.australian_hardiness_zones, "australian_hardiness_zones", {}),
     (indicators.biologically_effective_degree_days, "biologically_effective_degree_days", {}),
-    (indicators.cold_spell_days, "cold_spell_days", {}),
+    (indicators.cold_spell_days, "cold_spell_days", {"thresh": "-10 degC"}),
     (indicators.cold_spell_duration_index, "cold_spell_duration_index", {}),
     (indicators.cold_spell_frequency, "cold_spell_frequency", {}),
     (indicators.cold_spell_max_length, "cold_spell_max_length", {}),
@@ -94,6 +101,7 @@ INDICATORS = [
     (indicators.daily_temperature_range, "daily_temperature_range", {}),
     (indicators.max_daily_temperature_range, "max_daily_temperature_range", {}),
     (indicators.daily_temperature_range_variability, "daily_temperature_range_variability", {}),
+    (indicators.day_to_day_temperature_variability, "day_to_day_temperature_variability", {}),
     (indicators.extreme_temperature_range, "extreme_temperature_range", {}),
     (indicators.fire_season, "fire_season", {}),
     (indicators.first_day_tg_above, "first_day_tg_above", {}),
@@ -137,24 +145,24 @@ INDICATORS = [
     (indicators.late_frost_days, "late_frost_days", {}),
     (indicators.latitude_temperature_index, "latitude_temperature_index", {}),
     (indicators.maximum_consecutive_warm_days, "maximum_consecutive_warm_days", {}),
-    (indicators.tg10p, "tg10p", {}),
-    (indicators.tg90p, "tg90p", {}),
+    (indicators.xclim_tg10p, "tg10p", {}),
+    (indicators.xclim_tg90p, "tg90p", {}),
     (indicators.tg_days_above, "tg_days_above", {}),
     (indicators.tg_days_below, "tg_days_below", {}),
     (indicators.tg_max, "tg_max", {}),
     (indicators.tg_mean, "tg_mean", {}),
     (indicators.tg_min, "tg_min", {}),
     (indicators.thawing_degree_days, "thawing_degree_days", {}),
-    (indicators.tn10p, "tn10p", {}),
-    (indicators.tn90p, "tn90p", {}),
+    (indicators.xclim_tn10p, "tn10p", {}),
+    (indicators.xclim_tn90p, "tn90p", {}),
     (indicators.tn_days_above, "tn_days_above", {}),
     (indicators.tn_days_below, "tn_days_below", {}),
     (indicators.tn_max, "tn_max", {}),
     (indicators.tn_mean, "tn_mean", {}),
     (indicators.tn_min, "tn_min", {}),
     (indicators.tropical_nights, "tropical_nights", {}),
-    (indicators.tx10p, "tx10p", {}),
-    (indicators.tx90p, "tx90p", {}),
+    (indicators.xclim_tx10p, "tx10p", {}),
+    (indicators.xclim_tx90p, "tx90p", {}),
     (indicators.tx_days_above, "tx_days_above", {}),
     (indicators.tx_days_below, "tx_days_below", {}),
     (indicators.tx_max, "tx_max", {}),
