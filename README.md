@@ -34,7 +34,7 @@ SPDX-License-Identifier: Apache-2.0
 > [!IMPORTANT]
 > This software is **Emerging** and subject to ECMWF's guidelines on [Software Maturity](https://github.com/ecmwf/codex/raw/refs/heads/main/Project%20Maturity).
 
-**earthkit-climate** is the package responsible for the climate index calculation within the earthkit ecosystem. It includes a wrapper prototype that allows the use of the [xclim](https://xclim.readthedocs.io/en/stable/) python package to compute a large amount of pre-defined climate indices used by the climate science community, and to define new ones.
+**earthkit-climate** is the package responsible for climate index calculations within the earthkit ecosystem. It provides a unified interface to established climate indicator engines such as [xclim](https://xclim.readthedocs.io/en/stable/) and [icclim](https://icclim.readthedocs.io/en/stable/), alongside custom and sector-specific indicators, allowing users to compute a large amount of pre-defined climate indices used by the climate science community and to define new ones.
 
 ## Quick Start
 
@@ -56,7 +56,7 @@ sdii = ekc.indicators.daily_pr_intensity(precip_data)
 ## Documentation
 
 For full documentation, including API reference and example notebooks, visit the
-[earthkit-climate ReadTheDocs page](https://earthkit-climate.readthedocs.io)
+[earthkit-climate ReadTheDocs page](https://earthkit-climate.readthedocs.io).
 
 ## Development
 
@@ -72,9 +72,10 @@ earthkit-climate/
 ├── src/earthkit/
 │   ├── climate/
 │   │   ├── indicators/        # Climate indicators
-│   │   │   ├── xarray/        # xarray-based implementations
+│   │   │   └── xarray/        # xarray-based implementations
 │   │   └── utils/
-│   │   │   ├── climatology/
+│   │       ├── climatology.py # Climatology helpers
+│   │       └── decorators.py  # Indicator decorators
 ├── tests/
 │   ├── docs/                  # Documentation tests
 │   ├── unit/                  # Unit tests

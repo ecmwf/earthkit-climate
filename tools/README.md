@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 European Centre for Medium-Range Weather Forecasts (ECMWF)
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Maintenance and Code Generation Tools
 
 This directory contains internal maintainer utilities for `earthkit-climate`. These scripts are intended for developers maintaining the repository and are not distributed in binary wheels or packages installed via `pip` or `conda`.
