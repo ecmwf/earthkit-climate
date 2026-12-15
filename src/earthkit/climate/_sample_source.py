@@ -7,7 +7,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import xarray as xr
-from earthkit.data.sources import Source, _from_source_internal
+from earthkit.data.sources import Source
+from earthkit.data.sources.url import Url
 
 # ---------------------------------------------------------------------------
 # Dataset URLs
@@ -408,7 +409,7 @@ class SampleSource(Source):
         """
         if self._name in _SYNTHETIC_DATASETS:
             return self
-        return _from_source_internal("url", _SAMPLE_DATA_URLS[self._name], **self._kwargs)
+        return Url(_SAMPLE_DATA_URLS[self._name], **self._kwargs)
 
     def to_xarray(self, **kwargs: Any) -> xr.DataArray | xr.Dataset:
         """
